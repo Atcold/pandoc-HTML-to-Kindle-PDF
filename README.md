@@ -34,9 +34,8 @@ pandoc "https://augmentingcognition.com/ltm.html" --pdf-engine=xelatex -o ltm_ra
 sed \
   -e "s/\\\\textquotesingle/'/g" \
   -e 's/\*{\*/\\sn{/g' \
-  -e 's/\\subsubsection{/@SUBSUB@{/g' \
   -e 's/\\subsection{/\\section{/g' \
-  -e 's/@SUBSUB@{/\\subsection{/g' \
+  -e 's/\\subsubsection{/\\subsection{/g' \
   -e 's/\\section{Augmenting Long-term Memory}/\\doctitle{Augmenting Long-term Memory}/g' \
   ltm_raw.tex > ltm.tex
 ```
@@ -47,11 +46,9 @@ What each substitution does:
 |---|---|---|---|
 | `\textquotesingle` | `'` | 462 | pandoc escapes apostrophes; restore as literals |
 | `*{*` | `\sn{` | 42 | sidenotes → footnotes via custom macro |
-| `\subsubsection{` | `\subsection{` | many | promote heading levels (article has no `\section`) |
-| `\subsection{` | `\section{` | many | same |
+| `\subsection{` | `\section{` | many | promote heading levels (article has no `\section`) |
+| `\subsubsection{` | `\subsection{` | many | same — runs after the above, so no cascade |
 | `\section{Augmenting…}` | `\doctitle{Augmenting…}` | 1 | title uses custom display macro |
-
-> **Note:** The `@SUBSUB@` temp marker prevents the `\subsubsection` → `\subsection` replacement from being immediately re-matched by the next `\subsection` → `\section` rule.
 
 ### 3. Manual edits to `ltm.tex`
 
