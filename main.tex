@@ -1,0 +1,36 @@
+\documentclass[12pt]{article}
+
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage[colorlinks=true, allcolors=gray]{hyperref}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\geometry{paperwidth=3.6in, paperheight=4.8in,
+          top=0.1in, bottom=0.1in,
+          left=0.1in, right=0.1in}
+
+\emergencystretch=3em
+
+\setcounter{secnumdepth}{0}
+
+\pagestyle{empty}
+
+\newcommand{\sn}[1]{\footnote{#1}}
+\newcommand{\doctitle}[1]{\begin{center}{\LARGE\bfseries #1}\end{center}}
+
+% other pandoc-generated macros
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% constrain all images to fit the page
+\AtBeginDocument{\setkeys{Gin}{width=\linewidth, height=0.9\textheight, keepaspectratio}}
+
+% pandoc-generated macro: centre and scale oversized images to line width
+\newcommand{\pandocbounded}[1]{\noindent\begin{center}%
+  \sbox0{#1}\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{#1}\else#1\fi%
+\end{center}}
+
+\begin{document}
+\input{ltm.tex}
+\end{document}
